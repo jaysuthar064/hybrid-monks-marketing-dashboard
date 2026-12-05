@@ -25,3 +25,6 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Internal notes: names a real client, so it stays off the public repo.
+docs/
