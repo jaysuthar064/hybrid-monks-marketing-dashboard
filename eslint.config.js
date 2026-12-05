@@ -5,7 +5,9 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist"] },
+  // The app now sits at the repository root, so these have to be named explicitly:
+  // before the flatten, eslint only ever saw the frontend folder.
+  { ignores: ["dist", "node_modules", "docs", "assets", ".vercel"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
