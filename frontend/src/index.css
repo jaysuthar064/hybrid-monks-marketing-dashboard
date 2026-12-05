@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/shadcn-tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Hybrid Monks theme for MarketingHub (demo build).
+  Layout: dark navy sidebar, white main area, light grey cards.
+  Brand colours were sampled from the Hybrid Monks logo, not guessed:
+    navy  #091744  the wordmark
+    blue  #173fb1  the mark's gradient start  (8.82:1 on white - safe for text and buttons)
+    blue  #0c5ffd  the mark's gradient end    (5.16:1 on white - decorative and gradients)
+    blue  #0073ff  the arrow tip              (4.29:1 - FAILS AA, never use for text)
+  Shape rule: cards and panels use radius-xl, controls use radius-lg.
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --background-image-brand: var(--brand-gradient);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+  --color-notice: var(--notice);
+  --color-notice-soft: var(--notice-soft);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #fdfdfe;
+  --foreground: #091744;
+  --card: #f5f7fb;
+  --card-foreground: #091744;
+  --popover: #ffffff;
+  --popover-foreground: #091744;
+  --primary: #173fb1;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2fb;
+  --secondary-foreground: #091744;
+  --muted: #eef1f6;
+  --muted-foreground: #525f7a;
+  --accent: #e8eefc;
+  --accent-foreground: #091744;
+  --destructive: #c42b2b;
+  --border: #e3e8f0;
+  --input: #d5dce7;
+  --ring: #173fb1;
+  /* Status colours are not brand colours: they stay as tuned, all passing 4.5:1. */
+  --positive: #1a7f37;
+  --positive-soft: #e6f6e7;
+  --negative: #c42b2b;
+  --negative-soft: #fdecec;
+  --notice: #7a4b00;
+  --notice-soft: #fff4dc;
+  --chart-1: #173fb1;
+  --chart-2: #8fa9f0;
+  --chart-3: #2e9e5b;
+  --chart-4: #e08a1e;
+  --chart-5: #6b7a90;
+  /* Brand gradient, for the mark and the login panel only. Never behind text. */
+  --brand-gradient: linear-gradient(135deg, #173fb1 0%, #0c5ffd 100%);
+  --radius: 0.625rem;
+  --sidebar: #091744;
+  --sidebar-foreground: #c9d3e8;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #091744;
+  --sidebar-accent: rgb(255 255 255 / 0.08);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: #6ea8ff;
+}
+
+/* Dark tokens are defined for a later theme toggle. The default layout is light. */
+.dark {
+  --background: #060c1c;
+  --foreground: #e6ebf5;
+  --card: #101a33;
+  --card-foreground: #e6ebf5;
+  --popover: #121b2e;
+  --popover-foreground: #e6ebf5;
+  --primary: #7593f5;
+  --primary-foreground: #0b1220;
+  --secondary: #1a2540;
+  --secondary-foreground: #e6ebf5;
+  --muted: #1a2540;
+  --muted-foreground: #a3afc7;
+  --accent: #1d2a4a;
+  --accent-foreground: #e6ebf5;
+  --destructive: #f07272;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #7593f5;
+  --positive: #6fd38a;
+  --positive-soft: rgb(111 211 138 / 0.12);
+  --negative: #f07272;
+  --negative-soft: rgb(240 114 114 / 0.12);
+  --notice: #f5c46b;
+  --notice-soft: rgb(245 196 107 / 0.12);
+  --chart-1: #7593f5;
+  --chart-2: #3d5299;
+  --brand-gradient: linear-gradient(135deg, #2a55cf 0%, #4b8cff 100%);
+  --chart-3: #6fd38a;
+  --chart-4: #f5b04f;
+  --chart-5: #8d9ab3;
+  --sidebar: #050b1d;
+  --sidebar-foreground: #c9d3e8;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #050b1d;
+  --sidebar-accent: rgb(255 255 255 / 0.08);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: #8fd3ec;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Reports print on white with the brand colours kept. */
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #ffffff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { padding: 0 !important; max-width: none !important; }
+}
