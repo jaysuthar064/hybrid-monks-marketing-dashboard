@@ -2,6 +2,7 @@ import { TriangleAlert } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 import { KpiCard } from "@/components/metrics/kpi-card";
 import { DataTable, DemoNotice, PageSkeleton, Panel, StatePanel } from "@/components/metrics/panels";
+import { DemoLine } from "@/components/shell/demo-badge";
 import { PeriodSummary } from "@/components/metrics/period-summary";
 import { TrendChart } from "@/components/metrics/trend-chart";
 import { Button } from "@/components/ui/button";
@@ -62,6 +63,8 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
+      <DemoLine />
+
       <PeriodSummary
         verdict={verdict}
         label={anchor.data.period.label}

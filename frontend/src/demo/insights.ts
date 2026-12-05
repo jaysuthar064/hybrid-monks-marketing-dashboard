@@ -80,14 +80,16 @@ export function composeDemoInsight(
   const up = verdict.improved.length;
   const down = verdict.declined.length;
 
+  // The period label is used verbatim: it may be a month ("November 2026") or a phrase
+  // ("Last 7 days"), and re-casing it breaks one or the other.
   const headline =
     verdict.tone === "positive"
-      ? `A strong ${periodLabel.toLowerCase()}: ${up} of ${verdict.judged} tracked numbers improved`
+      ? `${periodLabel}: ${up} of ${verdict.judged} tracked numbers improved`
       : verdict.tone === "negative"
-        ? `${periodLabel} went backwards on ${down} of ${verdict.judged} tracked numbers`
+        ? `${periodLabel}: ${down} of ${verdict.judged} tracked numbers went backwards`
         : verdict.tone === "mixed"
-          ? `A mixed ${periodLabel.toLowerCase()}: ${up} up, ${down} down`
-          : `Not enough data to judge ${periodLabel.toLowerCase()} yet`;
+          ? `${periodLabel}: ${up} up, ${down} down`
+          : `${periodLabel}: not enough data to judge yet`;
 
   const lead =
     verdict.tone === "none"
@@ -108,15 +110,18 @@ export function composeDemoInsight(
     ? ` Some figures moved but were too small to call a trend: ${sentence(verdict.tooSmall)}.`
     : "";
 
-  // One recommendation per channel that actually produced a signal, strongest first.
+  // One recommendation per channel that produced a signal, strongest first. A channel with any
+  // declining metric gets the "down" advice even if something else about it improved: a channel
+  // listed under "Needs attention" must not also be congratulated.
+  const declining = new Set(verdict.declined.map((s) => s.channel));
   const seen = new Set<string>();
   const recommendations: InsightSummary["recommendations"] = [];
-  for (const s of [...verdict.improved, ...verdict.declined]) {
+  for (const s of [...verdict.declined, ...verdict.improved]) {
     if (seen.has(s.channel) || !ADVICE[s.channel]) continue;
     seen.add(s.channel);
     recommendations.push({
       channel: s.channel,
-      text: s.change.good ? ADVICE[s.channel].up : ADVICE[s.channel].down,
+      text: declining.has(s.channel) ? ADVICE[s.channel].down : ADVICE[s.channel].up,
     });
     if (recommendations.length === 4) break;
   }

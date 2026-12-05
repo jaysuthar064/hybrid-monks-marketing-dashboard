@@ -99,8 +99,8 @@ function website(days: number): DemoModule {
 }
 
 function seo(days: number): DemoModule {
-  const clicks = wave(days, 131, 27, 5, 0.09);
-  const impressions = wave(days, 5240, 880, 5, 0.05);
+  const clicks = wave(days, 131, 27, 5, 0.04);
+  const impressions = wave(days, 5240, 880, 5, 0.14);
   const c = sum(clicks.current);
   const p = sum(clicks.previous);
   const ic = sum(impressions.current);
@@ -147,8 +147,11 @@ function googleAds(days: number): DemoModule {
   const s = sum(spend.current);
   const sp = sum(spend.previous);
   const k = scale(days);
-  const conv = 58 * k;
-  const convPrev = 49 * k;
+  // Deliberately the weak channel this period: conversions down, so cost per conversion is up.
+  // A demo where every number improves reads as fabricated, and never shows the product
+  // surfacing a problem - which is half of what the dashboard is for.
+  const conv = 51 * k;
+  const convPrev = 57 * k;
   const campaigns: [string, string, number, number, number][] = [
     ["Search: B2B marketing agency", "Enabled", 0.39, 0.064, 0.36],
     ["Search: SaaS SEO services", "Enabled", 0.28, 0.057, 0.3],
@@ -162,7 +165,7 @@ function googleAds(days: number): DemoModule {
     description: "Google search and Performance Max results. Google reports in the ad account's own timezone.",
     kpis: [
       { key: "spend", label: "Spend", value: Math.round(s), previous: Math.round(sp), format: "currency", better: "neutral" },
-      { key: "clicks", label: "Clicks", value: Math.round(1270 * k), previous: Math.round(1184 * k), format: "number", better: "up" },
+      { key: "clicks", label: "Clicks", value: Math.round(1193 * k), previous: Math.round(1241 * k), format: "number", better: "up" },
       {
         key: "conversions",
         label: "Conversions",
@@ -310,7 +313,7 @@ function email(days: number): DemoModule {
         better: "up",
         note: "Includes Apple Mail Privacy Protection opens, as Mailchimp reports them.",
       },
-      { key: "clickRate", label: "Click rate", value: 0.031, previous: 0.034, format: "percent", better: "up" },
+      { key: "clickRate", label: "Click rate", value: 0.029, previous: 0.036, format: "percent", better: "up" },
       { key: "unsubscribes", label: "Unsubscribes", value: Math.round(24 * k), previous: Math.round(31 * k), format: "number", better: "down" },
     ],
     chart: { title: "Unique opens", label: "Opens", format: "number", points: points(days, opens) },
